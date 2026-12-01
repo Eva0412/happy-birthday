@@ -16,7 +16,7 @@
   --pen:#2350c8; --pen-soft:#e7eefc; --red:#d4352b; --red-soft:#fdecea;
   --green:#18875a; --green-soft:#e3f5ec; --amber:#a86500; --amber-soft:#fff3dc;
   --card:#ffffff; --line:#cfd8e8; --margin:#f2a3a0;
-  --c-eq:#2350c8; --c-eq-soft:#e7eefc; --c-ex:#0f8577; --c-ex-soft:#dcf3ef; --c-tk:#c2410c; --c-tk-soft:#fdeadf;
+  --c-eq:#2350c8; --c-eq-soft:#e7eefc; --c-ex:#0f8577; --c-ex-soft:#dcf3ef; --c-tk:#c2410c; --c-tk-soft:#fdeadf; --c-fr:#7a3fc0; --c-fr-soft:#f1e8fb;
   --gold:#e0a100; --cat-fur:#fffaf3; --cat-point:#e2c4a2; --cat-ear:#f3d6c8; --cat-eye:#5fb0ea; --cat-nose:#e9a3a0; --cat-line:#8a7462;
   --f-ui:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-math:"Rubik","Nunito",system-ui,sans-serif;
@@ -26,7 +26,7 @@
   --paper:#131826; --grid:#1d2436; --ink:#e7ecf7; --ink-soft:#9aa6c0;
   --pen:#8fb0ff; --pen-soft:#1f2b4d; --red:#ff8a80; --red-soft:#3a1f22;
   --green:#5fd3a0; --green-soft:#16332a; --amber:#ffc46b; --amber-soft:#3a2d16;
-  --c-eq:#8fb0ff; --c-eq-soft:#1f2b4d; --c-ex:#5fd6c4; --c-ex-soft:#123631; --c-tk:#ff9e6b; --c-tk-soft:#3d2216;
+  --c-eq:#8fb0ff; --c-eq-soft:#1f2b4d; --c-ex:#5fd6c4; --c-ex-soft:#123631; --c-tk:#ff9e6b; --c-tk-soft:#3d2216; --c-fr:#c39bff; --c-fr-soft:#2d2145;
   --gold:#ffd04d; --cat-fur:#fffaf3; --cat-point:#e2c4a2; --cat-ear:#f3d6c8; --cat-eye:#6cbcf2; --cat-nose:#e9a3a0; --cat-line:#8a7462;
   --card:#192033; --line:#2b3550; --margin:#7a3b3b; color-scheme:dark}}
 :root[data-theme="dark"]{
@@ -34,7 +34,7 @@
   --paper:#131826; --grid:#1d2436; --ink:#e7ecf7; --ink-soft:#9aa6c0;
   --pen:#8fb0ff; --pen-soft:#1f2b4d; --red:#ff8a80; --red-soft:#3a1f22;
   --green:#5fd3a0; --green-soft:#16332a; --amber:#ffc46b; --amber-soft:#3a2d16;
-  --c-eq:#8fb0ff; --c-eq-soft:#1f2b4d; --c-ex:#5fd6c4; --c-ex-soft:#123631; --c-tk:#ff9e6b; --c-tk-soft:#3d2216;
+  --c-eq:#8fb0ff; --c-eq-soft:#1f2b4d; --c-ex:#5fd6c4; --c-ex-soft:#123631; --c-tk:#ff9e6b; --c-tk-soft:#3d2216; --c-fr:#c39bff; --c-fr-soft:#2d2145;
   --gold:#ffd04d; --cat-fur:#fffaf3; --cat-point:#e2c4a2; --cat-ear:#f3d6c8; --cat-eye:#6cbcf2; --cat-nose:#e9a3a0; --cat-line:#8a7462;
   --card:#192033; --line:#2b3550; --margin:#7a3b3b; color-scheme:dark}
 *{box-sizing:border-box}
@@ -42,6 +42,14 @@
 body[data-sec="eq"]{--pen:var(--c-eq);--pen-soft:var(--c-eq-soft)}
 body[data-sec="ex"]{--pen:var(--c-ex);--pen-soft:var(--c-ex-soft)}
 body[data-sec="tk"]{--pen:var(--c-tk);--pen-soft:var(--c-tk-soft)}
+body[data-sec="fr"]{--pen:var(--c-fr);--pen-soft:var(--c-fr-soft)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.78em;line-height:1.15;margin:0 .12em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
+.diff{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;font-size:.9rem}
+.diff .seg2{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.diff .seg2 button{border:0;background:transparent;color:var(--ink-soft);font:700 .88rem var(--f-ui);padding:6px 10px;border-radius:8px;cursor:pointer}
+.diff .seg2 button[aria-pressed="true"]{background:var(--pen);color:var(--card)}
+.diff small{font-weight:600;color:var(--ink-soft);font-size:.8rem}
 .hero{display:flex;gap:12px;align-items:flex-end}
 .owl{width:88px;height:88px;flex:none;transform-origin:50% 90%}
 .owl.hop{animation:hop .6s ease}
@@ -140,11 +148,11 @@ body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:
 header h1{font-family:var(--f-math);font-size:1.45rem;margin:0;letter-spacing:-.01em;text-wrap:balance}
 header p{margin:2px 0 0;color:var(--ink-soft);font-size:.92rem}
 .score{font-family:var(--f-math);color:var(--pen);font-weight:600}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px}
-.tabs button{border:0;background:transparent;color:var(--ink-soft);font:700 1rem var(--f-ui);padding:10px 4px;border-radius:10px;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px}
+.tabs button{border:0;background:transparent;color:var(--ink-soft);font:700 .95rem var(--f-ui);padding:10px 2px;border-radius:10px;cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--pen);color:var(--card)}
 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-@media (max-width:520px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.topic span{display:none}.topic{padding:8px 10px}}
+@media (max-width:520px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.topics .topic span{white-space:normal;overflow:visible;font-size:.78rem;line-height:1.3}.topic{padding:8px 10px}}
 .topic{text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 11px;cursor:pointer;font-family:var(--f-ui);display:flex;flex-direction:column;gap:1px;min-width:0}
 .topic b{font-size:.95rem}
 .topic span{font-family:var(--f-math);font-size:.85rem;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -291,7 +299,9 @@ details.rules .m{font-family:var(--f-math);color:var(--pen)}
     <button role="tab" data-tab="eq" id="tab-eq">Уравнения</button>
     <button role="tab" data-tab="ex" id="tab-ex">Примеры</button>
     <button role="tab" data-tab="tk" id="tab-tk">Задачи</button>
+    <button role="tab" data-tab="fr" id="tab-fr">Дроби</button>
   </div>
+  <div class="diff" id="diff"><span>Сложность:</span><div class="seg2"><button type="button" data-d="0">Лёгкая</button><button type="button" data-d="1">Средняя</button><button type="button" data-d="2">Сложная</button></div><small id="diffnote"></small></div>
 
   <div class="topics" id="topics"></div>
 
@@ -316,6 +326,18 @@ function calc(a,op,b){return op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const plural=(n,f)=>{const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?f[0]:a>=2&&a<=4&&(b<12||b>14)?f[1]:f[2]);};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Уровень сложности: 0 — лёгкий, 1 — средний (трёхзначные), 2 — сложный (многозначные). */
+let DIFF=0; function setDiff(d){DIFF=d;}
+const R=(a,b)=>DIFF===0?rnd(a,b):DIFF===1?rnd(a*10,b*10):rnd(a*100,b*100);           // слагаемые, вычитаемые
+const XM=(a,b)=>DIFF===0?rnd(a,b):DIFF===1?rnd(Math.max(a,12),Math.max(b,60)):rnd(Math.max(a,100),Math.max(b,400)); // число, которое умножают
+const KM=(a,b)=>DIFF===2&&Math.random()<.35?rnd(11,25):rnd(a,b);                      // множитель
+const LIM=()=>[999,9999,99999][DIFF];
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const mixed=(w,n,d)=>w?(n?`${w}${fr(n,d)}`:String(w)):fr(n,d);
+const dec=v=>String(Number(v.toFixed(6))).replace('.',',');
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const same=(a,b)=>Math.abs(a-b)<1e-9;
+const cop=(d,m=1)=>{const o=[];for(let i=m;i<d;i++)if(gcd(i,d)===1)o.push(i);return o.length?pick(o):1;};
 
 /* Пошаговый счёт одного действия с разбором типичных ошибок */
 function calcHint(a,op,b){
@@ -374,6 +396,9 @@ function fmt(n,sub){
       if(mul&&low(n.a))a='('+a+')';
       if(mul&&(low(n.b)||n.b.t==='op'))b='('+b+')';
       if(n.op==='-'&&low(n.b))b='('+b+')';
+      const lowOp=c=>c.t==='op'&&(c.op==='+'||c.op==='-');
+      if((n.op==='+'||n.op==='-')&&lowOp(n.a))a='('+a+')';
+      if(n.op==='+'&&lowOp(n.b))b='('+b+')';
       return a+' '+SYM[n.op]+' '+b;
     }}
 }
@@ -467,47 +492,50 @@ function buildEquation(left,right,x){
 
 /* Генераторы уравнений по уровням. Сначала выбираем ответ x, потом строим уравнение. */
 const EQ_LEVELS=[
- {name:'Сложение и вычитание',ex:'x + 25 = 61, 84 − x = 39',gens:[
-  ()=>{const x=rnd(5,90),a=rnd(3,90);return [OP('+',X,N(a)),x];},
-  ()=>{const x=rnd(5,90),a=rnd(3,90);return [OP('+',N(a),X),x];},
-  ()=>{const x=rnd(12,99),a=rnd(2,x-2);return [OP('-',X,N(a)),x];},
-  ()=>{const a=rnd(20,99),x=rnd(2,a-2);return [OP('-',N(a),X),x];},
-  ()=>{const x=rnd(110,600),a=rnd(15,300);return [OP(pick(['+','-']),X,N(a)),x];}]},
+ {name:'Сложение и вычитание',ex:'x + 25 = 61, 965 + x = 1505',gens:[
+  ()=>{const x=R(5,90),a=R(3,90);return [OP('+',X,N(a)),x];},
+  ()=>{const x=R(5,90),a=R(3,90);return [OP('+',N(a),X),x];},
+  ()=>{const x=R(12,99),a=rnd(2,x-2);return [OP('-',X,N(a)),x];},
+  ()=>{const a=R(20,99),x=rnd(2,a-2);return [OP('-',N(a),X),x];},
+  ()=>{const x=DIFF?R(110,600):rnd(110,600),a=DIFF?R(15,300):rnd(15,300);return [OP(pick(['+','-']),X,N(a)),x];}]},
  {name:'Умножение и деление',ex:'7x = 56, x : 4 = 9, 72 : x = 8',gens:[
-  ()=>{const x=rnd(2,12),k=rnd(2,9);return [KX(k),x];},
-  ()=>{const x=rnd(2,12),k=rnd(2,9);return [OP('*',X,N(k)),x];},
-  ()=>{const x=rnd(2,12),k=rnd(2,9);return [OP('*',N(k),X),x];},
-  ()=>{const k=rnd(2,9),q=rnd(2,12);return [OP(':',X,N(k)),k*q];},
-  ()=>{const x=rnd(2,9),q=rnd(2,12);return [OP(':',N(x*q),X),x];},
-  ()=>{const x=rnd(11,40),k=rnd(2,6);return [KX(k),x];}]},
+  ()=>{const x=XM(2,12),k=KM(2,9);return [KX(k),x];},
+  ()=>{const x=XM(2,12),k=KM(2,9);return [OP('*',X,N(k)),x];},
+  ()=>{const x=XM(2,12),k=KM(2,9);return [OP('*',N(k),X),x];},
+  ()=>{const k=KM(2,9),q=XM(2,12);return [OP(':',X,N(k)),k*q];},
+  ()=>{const x=KM(2,9),q=XM(2,12);return [OP(':',N(x*q),X),x];},
+  ()=>{const x=XM(11,40),k=rnd(2,6);return [KX(k),x];}]},
  {name:'В два действия',ex:'3x + 7 = 25, 50 − 4x = 18',gens:[
-  ()=>{const x=rnd(2,15),k=rnd(2,9),a=rnd(2,50);return [OP('+',KX(k),N(a)),x];},
-  ()=>{const x=rnd(2,15),k=rnd(2,9),a=rnd(1,k*x-1);return [OP('-',KX(k),N(a)),x];},
-  ()=>{const x=rnd(2,15),k=rnd(2,9),a=rnd(2,50);return [OP('+',N(a),KX(k)),x];},
-  ()=>{const x=rnd(2,12),k=rnd(2,9),a=k*x+rnd(2,40);return [OP('-',N(a),KX(k)),x];},
-  ()=>{const k=rnd(2,9),q=rnd(2,12),a=rnd(2,30);return [OP('+',OP(':',X,N(k)),N(a)),k*q];},
-  ()=>{const k=rnd(2,9),q=rnd(3,15),a=rnd(1,q-1);return [OP('-',OP(':',X,N(k)),N(a)),k*q];}]},
+  ()=>{const x=XM(2,15),k=KM(2,9),a=R(2,50);return [OP('+',KX(k),N(a)),x];},
+  ()=>{const x=XM(2,15),k=KM(2,9),a=rnd(1,k*x-1);return [OP('-',KX(k),N(a)),x];},
+  ()=>{const x=XM(2,15),k=KM(2,9),a=R(2,50);return [OP('+',N(a),KX(k)),x];},
+  ()=>{const x=XM(2,12),k=KM(2,9),a=k*x+R(2,40);return [OP('-',N(a),KX(k)),x];},
+  ()=>{const k=KM(2,9),q=XM(2,12),a=R(2,30);return [OP('+',OP(':',X,N(k)),N(a)),k*q];},
+  ()=>{const k=KM(2,9),q=XM(3,15),a=rnd(1,q-1);return [OP('-',OP(':',X,N(k)),N(a)),k*q];}]},
  {name:'Подобные слагаемые',ex:'3x + 2x = 40, 6x − x = 30',gens:[
-  ()=>{const x=rnd(2,15),a=rnd(2,9),b=rnd(2,9);return [LIKE([{s:1,k:a},{s:1,k:b}]),x];},
-  ()=>{const x=rnd(2,15),a=rnd(4,12),b=rnd(2,a-2);return [LIKE([{s:1,k:a},{s:-1,k:b}]),x];},
-  ()=>{const x=rnd(2,15),a=rnd(3,12);return [LIKE([{s:1,k:a},{s:-1,k:1}]),x];},
-  ()=>{const x=rnd(2,15),a=rnd(2,9);return [LIKE(pick([[{s:1,k:a},{s:1,k:1}],[{s:1,k:1},{s:1,k:a}]])),x];},
-  ()=>{const x=rnd(3,25),n=rnd(2,5);return [LIKE(Array.from({length:n},()=>({s:1,k:1}))),x];},
-  ()=>{const x=rnd(2,12),a=rnd(2,7),b=rnd(2,7),c=rnd(1,a+b-2);return [LIKE([{s:1,k:a},{s:1,k:b},{s:-1,k:c}]),x];}]},
+  ()=>{const x=XM(2,15),a=rnd(2,9),b=rnd(2,9);return [LIKE([{s:1,k:a},{s:1,k:b}]),x];},
+  ()=>{const x=XM(2,15),a=rnd(4,12),b=rnd(2,a-2);return [LIKE([{s:1,k:a},{s:-1,k:b}]),x];},
+  ()=>{const x=XM(2,15),a=rnd(3,12);return [LIKE([{s:1,k:a},{s:-1,k:1}]),x];},
+  ()=>{const x=XM(2,15),a=rnd(2,9);return [LIKE(pick([[{s:1,k:a},{s:1,k:1}],[{s:1,k:1},{s:1,k:a}]])),x];},
+  ()=>{const x=XM(3,25),n=rnd(2,5);return [LIKE(Array.from({length:n},()=>({s:1,k:1}))),x];},
+  ()=>{const x=XM(2,12),a=rnd(2,7),b=rnd(2,7),c=rnd(1,a+b-2);return [LIKE([{s:1,k:a},{s:1,k:b},{s:-1,k:c}]),x];}]},
  {name:'Упрости и реши',ex:'6x − x + 18 = 48',gens:[
-  ()=>{const x=rnd(2,15),a=rnd(3,9),c=rnd(3,40);return [OP('+',LIKE([{s:1,k:a},{s:-1,k:1}]),N(c)),x];},
-  ()=>{const x=rnd(2,12),a=rnd(2,8),b=rnd(2,8),c=rnd(3,40);return [OP('+',LIKE([{s:1,k:a},{s:1,k:b}]),N(c)),x];},
-  ()=>{const x=rnd(2,12),a=rnd(4,11),b=rnd(1,a-2),k=a-b,c=rnd(1,k*x-1);return [OP('-',LIKE([{s:1,k:a},{s:-1,k:b}]),N(c)),x];},
-  ()=>{const x=rnd(2,12),a=rnd(2,8),c=rnd(3,40);return [OP('+',N(c),LIKE([{s:1,k:a},{s:1,k:1}])),x];},
-  ()=>{const x=rnd(2,12),a=rnd(2,6),b=rnd(2,6),k=a+b,c=rnd(1,k*x-1);return [OP('-',LIKE([{s:1,k:a},{s:1,k:b}]),N(c)),x];}]},
- {name:'Со скобками',ex:'(x + 5) · 3 = 36, 90 − (x + 15) = 48',gens:[
-  ()=>{const x=rnd(2,20),a=rnd(2,20),k=rnd(2,9);return [OP('*',OP('+',X,N(a)),N(k)),x];},
-  ()=>{const a=rnd(2,20),x=a+rnd(2,15),k=rnd(2,9);return [OP('*',OP('-',X,N(a)),N(k)),x];},
-  ()=>{const x=rnd(2,20),a=rnd(2,20),k=rnd(2,9);return [OP('*',N(k),OP('+',X,N(a))),x];},
-  ()=>{const k=rnd(2,9),q=rnd(2,12),s=k*q,a=rnd(1,Math.max(1,s-2));return s-a>=1?[OP(':',OP('+',X,N(a)),N(k)),s-a]:null;},
-  ()=>{const k=rnd(2,9),q=rnd(2,12),a=rnd(2,30);return [OP(':',OP('-',X,N(a)),N(k)),k*q+a];},
-  ()=>{const x=rnd(5,40),b=rnd(5,30),a=x+b+rnd(5,40);return [OP('-',N(a),OP('+',X,N(b))),x];},
-  ()=>{const b=rnd(5,30),x=b+rnd(2,40),a=rnd(5,40);return [OP('+',OP('-',X,N(b)),N(a)),x];}]},
+  ()=>{const x=XM(2,15),a=rnd(3,9),c=R(3,40);return [OP('+',LIKE([{s:1,k:a},{s:-1,k:1}]),N(c)),x];},
+  ()=>{const x=XM(2,12),a=rnd(2,8),b=rnd(2,8),c=R(3,40);return [OP('+',LIKE([{s:1,k:a},{s:1,k:b}]),N(c)),x];},
+  ()=>{const x=XM(2,12),a=rnd(4,11),b=rnd(1,a-2),k=a-b,c=rnd(1,k*x-1);return [OP('-',LIKE([{s:1,k:a},{s:-1,k:b}]),N(c)),x];},
+  ()=>{const x=XM(2,12),a=rnd(2,8),c=R(3,40);return [OP('+',N(c),LIKE([{s:1,k:a},{s:1,k:1}])),x];},
+  ()=>{const x=XM(2,12),a=rnd(2,6),b=rnd(2,6),k=a+b,c=rnd(1,k*x-1);return [OP('-',LIKE([{s:1,k:a},{s:1,k:b}]),N(c)),x];}]},
+ {name:'Со скобками',ex:'(x + 5) · 3 = 36, 44 + (a − 85) = 105',gens:[
+  ()=>{const x=XM(2,20),a=R(2,20),k=KM(2,9);return [OP('*',OP('+',X,N(a)),N(k)),x];},
+  ()=>{const a=R(2,20),x=a+XM(2,15),k=KM(2,9);return [OP('*',OP('-',X,N(a)),N(k)),x];},
+  ()=>{const x=XM(2,20),a=R(2,20),k=KM(2,9);return [OP('*',N(k),OP('+',X,N(a))),x];},
+  ()=>{const k=KM(2,9),q=XM(2,12),s=k*q,a=rnd(1,Math.max(1,s-2));return s-a>=1?[OP(':',OP('+',X,N(a)),N(k)),s-a]:null;},
+  ()=>{const k=KM(2,9),q=XM(2,12),a=R(2,30);return [OP(':',OP('-',X,N(a)),N(k)),k*q+a];},
+  ()=>{const x=R(5,40),b=R(5,30),a=x+b+R(5,40);return [OP('-',N(a),OP('+',X,N(b))),x];},
+  ()=>{const b=R(5,30),x=b+R(2,40),a=R(5,40);return [OP('+',OP('-',X,N(b)),N(a)),x];},
+  ()=>{const b=R(5,90),x=b+R(2,60),a=R(5,60);return [OP('+',N(a),OP('-',X,N(b))),x];},
+  ()=>{const x=R(2,40),b=x+R(2,60),a=R(5,60);return [OP('+',N(a),OP('-',N(b),X)),x];},
+  ()=>{const x=R(5,40),a=R(5,40),b=R(5,30);return [OP('-',OP('+',X,N(a)),N(b)),x];}]},
  {name:'Вперемешку',ex:'все виды уравнений',mix:true}
 ];
 function genEquation(li,src){
@@ -517,7 +545,7 @@ function genEquation(li,src){
     const gi=src?src.gi:rnd(0,lv.gens.length-1);
     const g=lv.gens[gi](); if(!g)continue;
     const [left,x]=g; if(!isNat(x)||!okTree(left,x))continue;
-    const right=val(left,x); if(!isNat(right)||right>2000)continue;
+    const right=val(left,x); if(!isNat(right)||right>[2000,20000,200000][DIFF])continue;
     const P=buildEquation(left,right,x); P.src={li:real,gi}; return P;
   }
   throw new Error('gen fail');
@@ -556,13 +584,20 @@ const EX_LEVELS=[
   'a-b*c+d','a+b:c-d','(a+b)*c-d','a:(b-c)+d','a*b-c*d','a:b+c:d','(a-b):c*d','a+b*c-d']},
  {name:'Скобки и много действий',ex:'(48 : 6 + 4) · 5 − 17',tpl:[
   'a-(b+c*d)','(a+b):(c-d)','a*(b-c):d','(a*b-c):d+e','a+(b-c)*d:e','(a:b+c)*d-e','a-(b-c:d)*e']},
+ {name:'Столбиком',ex:'487 + 359, 346 · 7, 924 : 6',gens:'COL'},
+ {name:'Деление с остатком',ex:'47 : 5 = 9 (ост. 2)',gens:'REM'},
+ {name:'Степени',ex:'5², 2³, 7² − 3 · 8',gens:'POW'},
  {name:'Вперемешку',ex:'все виды примеров',mix:true}
 ];
 function parseTpl(s){const out=[];for(const ch of s){if('abcde'.includes(ch))out.push(ch);else out.push(ch);}return out;}
-function numFor(ch,first){ if(first) return Math.random()<.5?rnd(20,99):rnd(100,400); return Math.random()<.55?rnd(2,9):rnd(10,60);}
+function numFor(ch,first){
+  if(DIFF===0){ if(first) return Math.random()<.5?rnd(20,99):rnd(100,400); return Math.random()<.55?rnd(2,9):rnd(10,60);}
+  if(DIFF===1){ if(first) return rnd(100,999); const r=Math.random(); return r<.45?rnd(2,9):r<.8?rnd(10,99):rnd(100,600);}
+  if(first) return rnd(1000,9999); const r=Math.random(); return r<.35?rnd(2,9):r<.65?rnd(11,99):rnd(100,2000);}
 function genExample(li,src){
   let real=src?src.li:li, lv=EX_LEVELS[real];
   if(!src&&lv.mix){real=rnd(0,EX_LEVELS.length-2);lv=EX_LEVELS[real];}
+  if(lv.gens){for(let t=0;t<500;t++){const gi=src?src.gi:rnd(0,lv.gens.length-1);const p=lv.gens[gi]();if(p){p.src={li:real,gi};return p;}} throw new Error('ex fail');}
   for(let tries=0;tries<20000;tries++){
     const gi=src?src.gi:rnd(0,lv.tpl.length-1);
     const tpl=parseTpl(lv.tpl[gi]);
@@ -573,7 +608,7 @@ function genExample(li,src){
     while(cur.length>1){const i=nextOp(cur);if(i<0){ok=false;break;}
       const a=cur[i-1],op=cur[i],b=cur[i+1];
       if(typeof a!=='number'||typeof b!=='number'){ok=false;break;}
-      const r=reduceAt(cur,i); if(!isNat(r.v)||r.v>999){ok=false;break;}
+      const r=reduceAt(cur,i); if(!isNat(r.v)||r.v>LIM()){ok=false;break;}
       if(op===':'&&b===1){ok=false;break;}
       if(op==='*'&&(a===1||b===1)){ok=false;break;}
       seq.push({tokens:cur,i,a,op,b,v:r.v}); cur=r.n;}
@@ -757,6 +792,8 @@ const TK_LEVELS=[
       `Пусть скорость туриста x км/ч. Тогда пешком он прошёл ${t}x км.`,
       {pre:'',post:`x + ${d} = ${S}`,value:t,h1:`Путь = скорость · время: x · ${t} = ${t}x. Пешком и на автобусе вместе: ${t}x + ${d} = ${S}.`,h2:'Впиши, сколько часов шёл турист.'},
       OP('+',KX(t),N(d)),S,x,`${x} км/ч`);}]},
+ {name:'Периметр, площадь, объём',ex:'прямоугольник, квадрат, аквариум',gens:'GEO'},
+ {name:'Задачи на дроби',ex:'3/7 от 28, 2/5 книги — 48 стр.',gens:'FRT'},
  {name:'Вперемешку',ex:'все виды задач',mix:true}
 ];
 function genTask(li,src){
@@ -766,6 +803,191 @@ function genTask(li,src){
   throw new Error('task fail');
 }
 
+/* ---------- Новые темы примеров: столбиком, остаток, степени ---------- */
+const COLHINT={'+':'Запиши числа столбиком: единицы под единицами, десятки под десятками. Складывай справа налево и не забудь перенос в следующий разряд.',
+  '-':'Запиши столбиком: единицы под единицами. Вычитай справа налево. Если в разряде не хватает, займи 1 десяток у соседнего разряда.',
+  '*':'Запиши столбиком. Умножай каждую цифру верхнего числа справа налево, переносы прибавляй к следующему разряду.',
+  ':':'Дели уголком: возьми первое неполное делимое, подбери цифру частного, умножь, вычти, снеси следующую цифру.'};
+function colEx(a,op,b){
+  const v=calc(a,op,b), d=opDiag(a,op,b,v);
+  if(op==='+'){const nc=Number(String(a).split('').reverse().map((c,i)=>(+c+ +(String(b).split('').reverse()[i]||0))%10).reverse().join(''));if(nc!==v&&nc>0)d.push({v:nc,msg:'Похоже, потерялся перенос: когда в разряде получается 10 или больше, 1 переносят в следующий разряд.'});}
+  if(op==='-'){const A=String(a).split('').reverse(),B=String(b).split('').reverse();const nb=Number(A.map((c,i)=>Math.abs(+c-(+(B[i]||0)))).reverse().join(''));if(nb!==v&&nb>0)d.push({v:nb,msg:'Похоже, в разряде из меньшей цифры вычли большую «наоборот». Если цифры не хватает, занимают 1 десяток у соседнего разряда.'});}
+  const st=lineStep({q:'Посчитай столбиком в тетради и впиши ответ.',pre:`${a} ${SYM[op]} ${b} =`,value:v,diag:d,h1:COLHINT[op],h2:calcHint(a,op,b),
+    explain:`${COLHINT[op]} <span class="m">${a} ${SYM[op]} ${b} = ${v}</span>`,after:[`${a} ${SYM[op]} ${b} = ${v}`]});
+  return {type:'ex',display:`${a} ${SYM[op]} ${b}`,steps:[st],answer:v,ansPre:'Ответ:',answerLine:`Ответ: ${v}`,checkLine:'',
+    quickWrong:()=>'Пока не так. Проверь столбик ещё раз: разряды и переносы.'};
+}
+const COL=[
+  ()=>{const a=[rnd(100,899),rnd(1000,8999),rnd(10000,89999)][DIFF],b=rnd(Math.floor(a/5),a);return colEx(a,'+',b);},
+  ()=>{const a=[rnd(300,999),rnd(2000,9999),rnd(20000,99999)][DIFF],b=rnd(Math.floor(a/4),a-11);return colEx(a,'-',b);},
+  ()=>{const a=[rnd(100,999),rnd(100,999),rnd(100,999)][DIFF],b=[rnd(2,9),rnd(11,49),rnd(51,99)][DIFF];return colEx(a,'*',b);},
+  ()=>{const b=[rnd(2,9),rnd(3,9),rnd(12,48)][DIFF],q=[rnd(12,99),rnd(101,999),rnd(21,99)*[1,10][rnd(0,1)]+rnd(0,9)][DIFF];return colEx(b*q,':',b);},
+  ()=>{const a=[1000,10000,100000][DIFF]*rnd(1,3),b=rnd(Math.floor(a/9),a-7);return colEx(a,'-',b);}];
+function remEx(){
+  const b=[rnd(2,9),rnd(3,9),rnd(11,30)][DIFF], q=[rnd(2,12),rnd(12,99),rnd(12,99)][DIFF], r=rnd(1,b-1), a=b*q+r;
+  const d1=[{v:q+1,msg:`${b} · ${q+1} = ${b*(q+1)} — это больше, чем ${a}. Столько взять нельзя.`}];
+  if(q>1)d1.push({v:q-1,msg:`Если взять ${q-1}, останется ${a-b*(q-1)} — это больше делителя ${b}, значит, ${b} поместится ещё раз.`});
+  const steps=[
+    lineStep({q:`Сколько раз ${b} целиком помещается в ${a}? Это неполное частное.`,pre:`${a} : ${b} =`,post:' (ост. ?)',value:q,diag:d1,
+      h1:`Подбери самое большое число, которое при умножении на ${b} даёт не больше ${a}.`,h2:`Попробуй: ${b} · ${q} = ${b*q}, а ${b} · ${q+1} = ${b*(q+1)}.`,
+      explain:`Неполное частное: ${b} · ${q} = ${b*q} ≤ ${a}, а ${b} · ${q+1} = ${b*(q+1)} > ${a}. Значит, <span class="m">${q}</span>.`,
+      after:[`${a} : ${b} = ${q} (ост. ?)`]}),
+    lineStep({q:'Найди остаток: из делимого вычти делитель, умноженный на неполное частное.',pre:`${a} − ${b} · ${q} =`,value:r,
+      diag:[{v:b*q,msg:`Это ${b} · ${q}. А остаток — это сколько осталось: ${a} − ${b*q}.`}],
+      h1:'Остаток = делимое − делитель · неполное частное. Остаток всегда меньше делителя.',h2:`Посчитай: ${a} − ${b*q}.`,
+      explain:`Остаток: <span class="m">${a} − ${b} · ${q} = ${r}</span>, он меньше делителя ${b} ✓`,
+      after:[`${a} : ${b} = ${q} (ост. ${r})`]})];
+  return {type:'ex',noQuick:true,display:`${a} : ${b} — раздели с остатком`,steps,answer:q,ansPre:'Ответ:',answerLine:`Ответ: ${a} : ${b} = ${q} (ост. ${r})`,checkLine:'',quickWrong:()=>''};
+}
+const SUP={2:'²',3:'³',4:'⁴',5:'⁵'};
+function powStep(n,e,q){const v=n**e, prod=Array(e).fill(n).join(' · ');
+  const d=[]; if(n*e!==v)d.push({v:n*e,msg:`${n}${SUP[e]} — это не ${n} · ${e}. Показатель ${e} говорит, сколько раз число ${n} умножают само на себя: ${prod}.`});
+  return lineStep({q,pre:`${n}${SUP[e]} = ${prod} =`,value:v,diag:d,h1:`Степень — это умножение одинаковых множителей: ${n}${SUP[e]} = ${prod}.`,h2:`Посчитай по порядку: ${prod}.`,
+    explain:`<span class="m">${n}${SUP[e]} = ${prod} = ${v}</span>`,after:[`${n}${SUP[e]} = ${v}`]});}
+function powExpr(n,e,toks){ // toks: массив токенов, где 'P' — место степени
+  if(!toks)return null; const v=n**e, t=toks.map(x=>x==='P'?v:x);
+  let cur=t.slice(), seq=[];
+  while(cur.length>1){const i=nextOp(cur);const r=reduceAt(cur,i);if(!isNat(r.v)||r.v>LIM()*10)return null;seq.push({tokens:cur,i,a:cur[i-1],op:cur[i],b:cur[i+1],v:r.v});cur=r.n;}
+  const ex=buildExample(t,seq,cur[0]);
+  const disp=toks.map(x=>x==='P'?`${n}${SUP[e]}`:typeof x==='number'?String(x):x==='('||x===')'?x:` ${SYM[x]} `).join('');
+  return {type:'ex',display:disp,steps:[powStep(n,e,'Сначала степень: степень выполняют раньше умножения и сложения.'),...ex.steps],answer:cur[0],ansPre:'Ответ:',answerLine:`Ответ: ${cur[0]}`,checkLine:'',
+    quickWrong:()=>'Пока не так. Сначала степень, потом умножение и деление, потом сложение и вычитание.'};
+}
+const POW=[
+  ()=>{const e=Math.random()<.6?2:3,n=e===2?[rnd(2,10),rnd(11,20),rnd(15,30)][DIFF]:[rnd(2,5),rnd(4,10),rnd(6,12)][DIFF];
+    const s=powStep(n,e,'Вычисли степень.');return {type:'ex',display:`${n}${SUP[e]}`,steps:[s],answer:n**e,ansPre:'Ответ:',answerLine:`Ответ: ${n**e}`,checkLine:'',quickWrong:()=>`Пока не так. ${n}${SUP[e]} = ${Array(e).fill(n).join(' · ')}.`};},
+  ()=>{const n=[rnd(2,9),rnd(5,15),rnd(11,25)][DIFF],b=rnd(2,9),c=[rnd(2,9),rnd(5,20),rnd(10,40)][DIFF];return powExpr(n,2,pick([['P','+',b,'*',c],['P','-',b,'*',c],[b,'*',c,'+','P'],[b,'*',c,'-','P']]));},
+  ()=>{const n=[rnd(2,5),rnd(3,6),rnd(4,9)][DIFF];return powExpr(n,3,[n**3+R(5,60),'-','P']);},
+  ()=>{const n=[rnd(2,6),rnd(3,9),rnd(5,12)][DIFF];return powExpr(n,2,pick([['P','*',rnd(2,6)],['P',':',n]]));}];
+/* ---------- Дроби ---------- */
+function FRP(display,html,steps,answer,answerLine,noQuick){return {type:'fr',display,html,steps,answer,ansPre:'Ответ:',answerLine,checkLine:'',noQuick:noQuick!==false,quickWrong:()=>'Пока не так. Реши по шагам.'};}
+const FR_LEVELS=[
+ {name:'Одинаковые знаменатели',ex:'3/7 + 2/7, 5/9 − 1/9',gens:[
+  ()=>{const d=[rnd(5,12),rnd(9,20),rnd(15,40)][DIFF];let ns=[rnd(1,d-1),rnd(1,d-1)];const ops=[pick(['+','-'])];
+    if(DIFF>=1){ops.push(pick(['+','-']));ns.push(rnd(1,d-1));}
+    let v=ns[0];for(let i=0;i<ops.length;i++){v=calc(v,ops[i],ns[i+1]);if(v<=0)return null;}
+    if(DIFF<2&&v>=d)return null; if(DIFF===2&&v<=d)return null;
+    const html=ns.map((n,i)=>(i?` ${SYM[ops[i-1]]} `:'')+fr(n,d)).join(''), txt=ns.map((n,i)=>(i?` ${SYM[ops[i-1]]} `:'')+n+'/'+d).join('');
+    const nums=ns.map((n,i)=>(i?` ${SYM[ops[i-1]]} `:'')+n).join('');
+    const d0=[{v:ns.reduce((s,n)=>s+n,0),msg:'Посмотри на знаки: где «−», числитель вычитают.'}].filter(x=>x.v!==v);
+    const steps=[lineStep({q:'Знаменатель остаётся тем же. Какой получится числитель?',pre:'=',post:` / ${d}`,value:v,diag:d0,
+      h1:'При сложении и вычитании дробей с одинаковыми знаменателями числители складывают (вычитают), а знаменатель оставляют тем же.',h2:`Посчитай числители: ${nums}.`,
+      explain:`Знаменатель тот же, числители: <span class="m">${nums} = ${v}</span>. Получаем ${fr(v,d)}.`,after:[`${html} = ${fr(v,d)}`]})];
+    let ans=`${v}/${d}`;
+    if(v>d){const w=Math.floor(v/d),r=v%d;
+      steps.push(lineStep({q:`Дробь неправильная: выдели целую часть. Сколько раз ${d} помещается в ${v}?`,pre:`${v} : ${d} = `,post:' (целых)',value:w,h1:'Целая часть — это неполное частное от деления числителя на знаменатель.',h2:`${d} · ${w} = ${d*w}.`,explain:`Целая часть: ${v} : ${d} = ${w} (ост. ${r}).`,after:[]}));
+      if(r){steps.push(lineStep({q:'А что осталось в числителе? Это остаток.',pre:`${v} − ${d} · ${w} =`,value:r,h1:'Остаток станет числителем дробной части.',h2:`${v} − ${d*w}.`,explain:`Остаток ${r} — числитель: ${mixed(w,r,d)}.`,after:[`${fr(v,d)} = ${mixed(w,r,d)}`]}));ans=`${w} ${r}/${d}`;}
+      else{steps[steps.length-1].after=[`${fr(v,d)} = ${w}`];ans=String(w);}}
+    return FRP(txt,html,steps,v,`Ответ: ${ans}`);},
+  ()=>{const d=[rnd(4,10),rnd(6,15),rnd(10,30)][DIFF],n=rnd(1,d-1);
+    const steps=[lineStep({q:`Единицу запишем как дробь со знаменателем ${d}. Какой числитель?`,pre:'1 =',post:` / ${d}`,value:d,h1:`1 = ${d}/${d}: числитель равен знаменателю.`,h2:`Целое разрезали на ${d} частей и взяли все ${d}.`,explain:`1 = ${fr(d,d)}.`,after:[`1 − ${fr(n,d)} = ${fr(d,d)} − ${fr(n,d)}`]}),
+      lineStep({q:'Теперь вычти числители.',pre:'=',post:` / ${d}`,value:d-n,h1:'Знаменатель остаётся тем же, числители вычитаем.',h2:`${d} − ${n}.`,explain:`${fr(d,d)} − ${fr(n,d)} = ${fr(d-n,d)}.`,after:[`= ${fr(d-n,d)}`]})];
+    return FRP(`1 − ${n}/${d}`,`1 − ${fr(n,d)}`,steps,d-n,`Ответ: ${d-n}/${d}`);}]},
+ {name:'Смешанные числа',ex:'17/5 = 3 2/5, 2 3/4 = 11/4',gens:[
+  ()=>{const d=[rnd(3,9),rnd(5,12),rnd(8,25)][DIFF],w=[rnd(1,5),rnd(2,9),rnd(5,20)][DIFF],r=cop(d),n=w*d+r;
+    const steps=[lineStep({q:`Выдели целую часть: сколько раз ${d} помещается в ${n}?`,pre:`${n} : ${d} =`,post:' (целых)',value:w,diag:[{v:w+1,msg:`${d} · ${w+1} = ${d*(w+1)} — больше ${n}.`}],h1:'Целая часть — это неполное частное: числитель делим на знаменатель.',h2:`${d} · ${w} = ${d*w}.`,explain:`${n} : ${d} = ${w} (ост. ${r}).`,after:[`${n} : ${d} = ${w} (ост. ${r}?)`]}),
+      lineStep({q:'Остаток — это числитель дробной части.',pre:`${n} − ${d} · ${w} =`,value:r,h1:'Остаток = числитель − знаменатель · целая часть.',h2:`${n} − ${d*w}.`,explain:`Остаток ${r}: ${fr(n,d)} = ${mixed(w,r,d)}.`,after:[`${fr(n,d)} = ${mixed(w,r,d)}`]})];
+    return FRP(`${n}/${d} — выдели целую часть`,`${fr(n,d)} = ?`,steps,w,`Ответ: ${w} ${r}/${d}`);},
+  ()=>{const d=[rnd(3,9),rnd(5,12),rnd(8,25)][DIFF],w=[rnd(1,5),rnd(2,9),rnd(5,20)][DIFF],r=cop(d),n=w*d+r;
+    const steps=[lineStep({q:'Сколько долей в целой части? Целую часть умножь на знаменатель.',pre:`${w} · ${d} =`,value:w*d,diag:[{v:w+d,msg:'Здесь умножаем, а не складываем.'}],h1:'В одном целом столько долей, каков знаменатель.',h2:`${w} · ${d}.`,explain:`${w} · ${d} = ${w*d}.`,after:[]}),
+      lineStep({q:'Прибавь числитель — получишь числитель неправильной дроби.',pre:`${w*d} + ${r} =`,post:` → ? / ${d}`,value:n,h1:'Числитель = целая часть · знаменатель + числитель.',h2:`${w*d} + ${r}.`,explain:`${w*d} + ${r} = ${n}: ${mixed(w,r,d)} = ${fr(n,d)}.`,after:[`${mixed(w,r,d)} = ${fr(n,d)}`]})];
+    return FRP(`${w} ${r}/${d} — запиши неправильной дробью`,`${mixed(w,r,d)} = ?`,steps,n,`Ответ: ${n}/${d}`);},
+  ()=>{if(DIFF===0)return null;const d=rnd(4,12),a=rnd(1,9),b=rnd(1,9),p=rnd(1,d-1),q=DIFF===2?rnd(d-p,d-1):rnd(1,d-1-p);if(q<1||(DIFF===2&&p+q<=d))return null;
+    const s=p+q, W=a+b+(s>=d?1:0), rr=s%d;
+    const steps=[lineStep({q:'Сложи целые части.',pre:`${a} + ${b} =`,value:a+b,h1:'Смешанные числа складывают так: целые с целыми, дроби с дробями.',h2:`${a} + ${b}.`,explain:`Целые: ${a} + ${b} = ${a+b}.`,after:[`Целые: ${a+b}`]}),
+      lineStep({q:'Сложи дробные части.',pre:`${fr(p,d)} + ${fr(q,d)} =`,post:` / ${d}`,value:s,h1:'Знаменатель тот же, числители складываем.',h2:`${p} + ${q}.`,explain:`Дроби: ${fr(p,d)} + ${fr(q,d)} = ${fr(s,d)}.`,after:[`Дроби: ${fr(s,d)}`]})];
+    if(s>=d)steps.push(lineStep({q:`${s}/${d} — неправильная дробь, в ней есть целое. Какая будет целая часть ответа?`,pre:`${a+b} + 1 =`,value:W,h1:`${fr(s,d)} = 1${rr?fr(rr,d):''}: одно целое переходит в целую часть.`,h2:`${a+b} + 1.`,explain:`${fr(s,d)} = ${mixed(1,rr,d)}, значит, целых ${W}.`,after:[`= ${mixed(W,rr,d)}`]}));
+    else steps[1].after=[`= ${mixed(W,rr,d)}`];
+    return FRP(`${a} ${p}/${d} + ${b} ${q}/${d}`,`${mixed(a,p,d)} + ${mixed(b,q,d)}`,steps,W,`Ответ: ${rr?W+' '+rr+'/'+d:W}`);}]},
+ {name:'Сокращение дробей',ex:'12/18 = 2/3',gens:[
+  ()=>{const g=[rnd(2,5),rnd(3,9),rnd(6,15)][DIFF];let p,q;for(let t=0;t<50;t++){p=rnd(1,[6,9,12][DIFF]);q=rnd(p+1,[10,15,20][DIFF]);if(gcd(p,q)===1)break;}if(gcd(p,q)!==1)return null;
+    const n=p*g,d=q*g, other=[];for(let k=2;k<g;k++)if(g%k===0)other.push(k);
+    const steps=[lineStep({q:`На какое наибольшее число делятся и ${n}, и ${d}?`,pre:'НОД =',value:g,diag:other.map(k=>({v:k,msg:`На ${k} делятся оба числа, но есть общий делитель больше. Сокращай сразу на наибольший.`})),
+        h1:'Ищи наибольший общий делитель: на него делятся и числитель, и знаменатель.',h2:`Подсказка: проверь числа от ${Math.min(n,d)} вниз — делятся ли на них оба числа.`,explain:`Наибольший общий делитель ${n} и ${d} — ${g}.`,after:[`НОД(${n}; ${d}) = ${g}`]}),
+      lineStep({q:'Раздели числитель.',pre:`${n} : ${g} =`,value:p,h1:'Числитель делим на НОД.',h2:`${n} : ${g}.`,explain:`${n} : ${g} = ${p}.`,after:[]}),
+      lineStep({q:'Раздели знаменатель.',pre:`${d} : ${g} =`,value:q,h1:'Знаменатель делим на то же число.',h2:`${d} : ${g}.`,explain:`${d} : ${g} = ${q}.`,after:[`${fr(n,d)} = ${fr(p,q)}`]})];
+    return FRP(`Сократи ${n}/${d}`,`Сократи ${fr(n,d)}`,steps,q,`Ответ: ${p}/${q}`);}]},
+ {name:'Часть от числа',ex:'3/5 от 40',gens:[
+  ()=>{const d=[rnd(2,9),rnd(3,12),rnd(6,25)][DIFF],n=cop(d),u=[rnd(2,12),rnd(5,40),rnd(20,150)][DIFF],A=u*d;
+    const steps=[lineStep({q:`Найди одну долю: раздели ${A} на знаменатель.`,pre:`${A} : ${d} =`,value:u,diag:[{v:A*d,msg:'Сначала делим на знаменатель — находим одну долю.'}],h1:'Чтобы найти часть от числа, число делят на знаменатель и умножают на числитель.',h2:`${A} : ${d}.`,explain:`Одна доля: ${A} : ${d} = ${u}.`,after:[`1) ${A} : ${d} = ${u}`]}),
+      lineStep({q:'Возьми столько долей, каков числитель.',pre:`${u} · ${n} =`,value:u*n,h1:'Одну долю умножаем на числитель.',h2:`${u} · ${n}.`,explain:`${fr(n,d)} от ${A}: ${u} · ${n} = ${u*n}.`,after:[`2) ${u} · ${n} = ${u*n}`]})];
+    return FRP(`${n}/${d} от ${A}`,`Найди ${fr(n,d)} от ${A}`,steps,u*n,`Ответ: ${u*n}`,false);}]},
+ {name:'Число по его части',ex:'3/5 числа равны 24',gens:[
+  ()=>{const d=[rnd(3,9),rnd(3,12),rnd(6,25)][DIFF],n=cop(d,2),u=[rnd(2,12),rnd(5,40),rnd(20,150)][DIFF],B=u*n;
+    const steps=[lineStep({q:`${B} — это ${n} ${n===1?'доля':n<5?'доли':'долей'}. Найди одну долю.`,pre:`${B} : ${n} =`,value:u,diag:[{v:B*n,msg:'Сначала делим на числитель — находим одну долю.'}],h1:'Чтобы найти число по его части, часть делят на числитель и умножают на знаменатель.',h2:`${B} : ${n}.`,explain:`Одна доля: ${B} : ${n} = ${u}.`,after:[`1) ${B} : ${n} = ${u}`]}),
+      lineStep({q:'Во всём числе столько долей, каков знаменатель.',pre:`${u} · ${d} =`,value:u*d,h1:'Одну долю умножаем на знаменатель.',h2:`${u} · ${d}.`,explain:`Всё число: ${u} · ${d} = ${u*d}.`,after:[`2) ${u} · ${d} = ${u*d}`]})];
+    return FRP(`${n}/${d} числа равны ${B}`,`${fr(n,d)} числа равны ${B}. Найди число.`,steps,u*d,`Ответ: ${u*d}`,false);}]},
+ {name:'Десятичные: + и −',ex:'3,7 + 2,45',gens:[
+  ()=>{const pl=[[1,1],[1,2],[2,3]][DIFF],p1=pick(pl),p2=pick(pl),W=[20,100,1000][DIFF];
+    const a=rnd(1,W*10**p1)/10**p1,b=rnd(1,W*10**p2)/10**p2,op=pick(['+','-']);const [x,y]=op==='-'&&a<b?[b,a]:[a,b];const v=Number(calc(x,op,y).toFixed(6));if(v<=0)return null;
+    const st=lineStep({q:'Посчитай столбиком и впиши ответ (дробную часть пиши через запятую).',pre:`${dec(x)} ${SYM[op]} ${dec(y)} =`,value:v,
+      diag:[],h1:'Пиши столбиком так, чтобы запятая была под запятой. Недостающие цифры после запятой замени нулями.',h2:`Подравняй: ${dec(x)} и ${dec(y)} — запятая под запятой.`,
+      explain:`Запятая под запятой: <span class="m">${dec(x)} ${SYM[op]} ${dec(y)} = ${dec(v)}</span>.`,after:[`${dec(x)} ${SYM[op]} ${dec(y)} = ${dec(v)}`]});
+    return {...FRP(`${dec(x)} ${SYM[op]} ${dec(y)}`,null,[st],v,`Ответ: ${dec(v)}`,false),dec:true};}]},
+ {name:'Десятичные: · и :',ex:'2,4 · 3, 3,5 · 10, 7,2 : 4',gens:[
+  ()=>{const t=DIFF===0?pick(['p10','m','p10']):DIFF===1?pick(['m','d','p10']):pick(['mm','d','m']);
+    let x,y,op,v;
+    if(t==='p10'){x=rnd(11,9999)/pick([10,100]);y=pick([10,100,1000]);op=pick(['*',':']);}
+    else if(t==='m'){x=rnd(11,[99,999,999][DIFF])/10;y=rnd(2,[9,9,25][DIFF]);op='*';}
+    else if(t==='d'){y=rnd(2,9);const q=rnd(11,[99,999,999][DIFF])/10;x=Number((q*y).toFixed(6));op=':';}
+    else {x=rnd(11,99)/10;y=rnd(11,99)/10;op='*';}
+    v=Number(calc(x,op,y).toFixed(6));
+    const h={p10:'При умножении на 10, 100, 1000 запятую переносят вправо на столько цифр, сколько нулей. При делении — влево.',m:'Умножь как натуральные числа, не глядя на запятую, а потом отдели запятой столько цифр справа, сколько их после запятой в множителе.',d:'Дели как натуральные числа, а запятую в частном ставь, когда закончилось деление целой части.',mm:'Умножь, не глядя на запятые. Потом отдели запятой столько цифр, сколько их после запятой в обоих множителях вместе.'}[t];
+    const st=lineStep({q:'Посчитай и впиши ответ (дробную часть через запятую).',pre:`${dec(x)} ${SYM[op]} ${dec(y)} =`,value:v,diag:[],h1:h,h2:h,explain:`${h} <span class="m">${dec(x)} ${SYM[op]} ${dec(y)} = ${dec(v)}</span>`,after:[`${dec(x)} ${SYM[op]} ${dec(y)} = ${dec(v)}`]});
+    return {...FRP(`${dec(x)} ${SYM[op]} ${dec(y)}`,null,[st],v,`Ответ: ${dec(v)}`,false),dec:true};}]},
+ {name:'Вперемешку',ex:'все виды',mix:true}
+];
+function genFraction(li,src){
+  let real=src?src.li:li, lv=FR_LEVELS[real];
+  if(!src&&lv.mix){real=rnd(0,FR_LEVELS.length-2);lv=FR_LEVELS[real];}
+  for(let t=0;t<500;t++){const gi=src?src.gi:rnd(0,lv.gens.length-1);const p=lv.gens[gi]();if(p){p.src={li:real,gi};return p;}}
+  throw new Error('fr fail');
+}
+
+/* ---------- Новые задачи ---------- */
+const GEO=[
+  ()=>{const a=[rnd(3,15),rnd(12,60),rnd(25,250)][DIFF],b=[rnd(2,12),rnd(8,45),rnd(15,180)][DIFF];if(a===b)return null;
+    return T(`Длина прямоугольника ${a} см, ширина ${b} см.`,'Найди периметр и площадь прямоугольника.',[
+      {q:'Чему равна сумма длины и ширины?',a,op:'+',b,unit:'см',label:'длина + ширина',cue:'Периметр — сумма длин всех сторон. У прямоугольника две длины и две ширины: P = (a + b) · 2.',why:'P = (a + b) · 2, сначала скобки.'},
+      {q:'Чему равен периметр?',a:a+b,op:'*',b:2,unit:'см',label:'периметр',cue:'P = (a + b) · 2.',why:'Таких пар сторон две — умножаем на 2.'},
+      {q:'Чему равна площадь?',a,op:'*',b,unit:'см²',label:'площадь',cue:'Площадь прямоугольника S = a · b (длина · ширина).',why:'S = a · b.'}],
+      `P = ${(a+b)*2} см, S = ${a*b} см²`,a*b,true,{lines:[`a = ${a} см`,`b = ${b} см`,'P — ? см, S — ? см²']});},
+  ()=>{const b=[rnd(2,9),rnd(6,30),rnd(12,90)][DIFF],a=[rnd(3,12),rnd(8,40),rnd(15,120)][DIFF],S=a*b;
+    return T(`Площадь прямоугольного участка ${S} м², его ширина ${b} м.`,'Найди длину участка и длину забора вокруг него (периметр).',[
+      {q:'Чему равна длина участка?',a:S,op:':',b,unit:'м',label:'длина',cue:'S = a · b, значит, a = S : b.',why:'Неизвестный множитель: площадь делим на ширину.'},
+      {q:'Чему равна сумма длины и ширины?',a,op:'+',b,unit:'м',label:'длина + ширина',cue:'P = (a + b) · 2.',why:'Сначала скобки.'},
+      {q:'Чему равен периметр?',a:a+b,op:'*',b:2,unit:'м',label:'периметр',cue:'P = (a + b) · 2.',why:'Две длины и две ширины.'}],
+      `длина ${a} м, забор ${(a+b)*2} м`,(a+b)*2,true,{lines:[`S = ${S} м²`,`b = ${b} м`,'a — ? м, P — ? м']});},
+  ()=>{const a=rnd(2,[6,15,40][DIFF]);
+    return T(`Сторона квадрата ${a} дм.`,'Найди периметр и площадь квадрата.',[
+      {q:'Чему равен периметр?',a,op:'*',b:4,unit:'дм',label:'периметр',cue:'У квадрата 4 равные стороны: P = a · 4.',why:'P = a · 4.'},
+      {q:'Чему равна площадь?',a,op:'*',b:a,unit:'дм²',label:'площадь',cue:'S = a · a = a².',why:'S = a².'}],
+      `P = ${4*a} дм, S = ${a*a} дм²`,a*a,true,{lines:[`a = ${a} дм`,'P — ? дм, S — ? дм²']});},
+  ()=>{const a=[rnd(2,9),rnd(5,20),rnd(10,40)][DIFF],b=[rnd(2,6),rnd(3,12),rnd(6,25)][DIFF],c=[rnd(2,5),rnd(2,10),rnd(4,20)][DIFF];
+    return T(`Длина аквариума (прямоугольного параллелепипеда) ${a} дм, ширина ${b} дм, высота ${c} дм.`,'Найди объём аквариума.',[
+      {q:'Найди площадь дна.',a,op:'*',b,unit:'дм²',label:'площадь дна',cue:'Дно — прямоугольник: S = длина · ширина.',why:'S = a · b.'},
+      {q:'Найди объём.',a:a*b,op:'*',b:c,unit:'дм³',label:'объём',cue:'Объём = площадь дна · высота: V = a · b · c.',why:'V = a · b · c.'}],
+      `${a*b*c} дм³ (это ${a*b*c} л)`,a*b*c,false,{lines:[`a = ${a} дм, b = ${b} дм, c = ${c} дм`,'V — ? дм³']});}];
+const FRT=[
+  ()=>{const d=[rnd(3,6),rnd(3,9),rnd(5,12)][DIFF],n=cop(d),u=[rnd(2,8),rnd(3,15),rnd(10,60)][DIFF],A=u*d;
+    return T(`В классе ${A} учеников. ${n}/${d} всех учеников занимаются спортом.`,'Сколько учеников занимаются спортом?',[
+      {q:'Сколько учеников в одной доле?',a:A,op:':',b:d,unit:'уч.',label:'одна доля',cue:`Всех разделили на ${d} равных долей — делим на знаменатель.`,why:'Часть от числа: делим на знаменатель…'},
+      {q:'Сколько учеников занимаются спортом?',a:u,op:'*',b:n,unit:'уч.',label:'занимаются спортом',cue:`Взяли ${n} таких долей — умножаем на числитель.`,why:'…и умножаем на числитель.'}],
+      plural(u*n,['ученик','ученика','учеников']),u*n,false,{lines:[`Всего — ${A} уч.`,`Спорт — ${n}/${d} всех, ? уч.`]});},
+  ()=>{const d=[rnd(3,6),rnd(3,9),rnd(5,12)][DIFF],n=cop(d,2),u=[rnd(4,15),rnd(10,40),rnd(30,120)][DIFF],B=u*n;
+    return T(`Маша прочитала ${plural(B,['страницу','страницы','страниц'])}, это ${n}/${d} книги.`,'Сколько страниц в книге?',[
+      {q:'Сколько страниц в одной доле?',a:B,op:':',b:n,unit:'стр.',label:'одна доля',cue:`${B} страниц — это ${n} равных долей. Делим на числитель.`,why:'Число по части: делим на числитель…'},
+      {q:'Сколько страниц во всей книге?',a:u,op:'*',b:d,unit:'стр.',label:'вся книга',cue:`Во всей книге ${d} таких долей — умножаем на знаменатель.`,why:'…и умножаем на знаменатель.'}],
+      plural(u*d,['страница','страницы','страниц']),u*d,false,{lines:[`Прочитала — ${B} стр., это ${n}/${d} книги`,'Вся книга — ? стр.']});},
+  ()=>{const d=[rnd(3,6),rnd(4,9),rnd(5,12)][DIFF],n=cop(d),u=[rnd(2,10),rnd(5,25),rnd(20,90)][DIFF],A=u*d;
+    return T(`Путь от дома до лагеря ${A} км. В первый день туристы прошли ${n}/${d} пути.`,'Сколько километров им осталось пройти?',[
+      {q:'Сколько километров в одной доле пути?',a:A,op:':',b:d,unit:'км',label:'одна доля',cue:'Делим весь путь на знаменатель.',why:'Одна доля: делим на знаменатель.'},
+      {q:'Сколько километров прошли в первый день?',a:u,op:'*',b:n,unit:'км',label:'прошли',cue:'Умножаем одну долю на числитель.',why:'Часть от числа — умножаем на числитель.'},
+      {q:'Сколько осталось пройти?',a:A,op:'-',b:u*n,unit:'км',label:'осталось',cue:'Осталось = весь путь − пройденное.',why:'Осталось — вычитаем.'}],
+      `${A-u*n} км`,A-u*n,false,{lines:[`Весь путь — ${A} км`,`Прошли — ${n}/${d} пути`,'Осталось — ? км']});}];
+
+EX_LEVELS.forEach(l=>{if(l.gens==='COL')l.gens=COL;else if(l.gens==='REM')l.gens=[remEx];else if(l.gens==='POW')l.gens=POW;});
+TK_LEVELS.forEach(l=>{if(l.gens==='GEO')l.gens=GEO;else if(l.gens==='FRT')l.gens=FRT;});
 const SECTIONS={
   eq:{levels:EQ_LEVELS,gen:genEquation,label:'Уравнение',rules:[
     'Сначала упрости левую часть: <span class="m">6x − x = 5x</span>. Буква x без числа — это 1x.',
@@ -776,7 +998,9 @@ const SECTIONS={
     'Сначала выполняют действия в скобках.',
     'Потом умножение и деление по порядку слева направо.',
     'Потом сложение и вычитание по порядку слева направо.',
-    'Подсказка: над каждым знаком можно надписать номер действия карандашом.']},
+    'Подсказка: над каждым знаком можно надписать номер действия карандашом.',
+    'Степень: 5² = 5 · 5, 2³ = 2 · 2 · 2. Степень выполняют раньше умножения и деления.',
+    'Деление с остатком: остаток всегда меньше делителя. Проверка: делитель · неполное частное + остаток = делимое.']},
   tk:{levels:TK_LEVELS,gen:genTask,label:'Задача',rules:[
     'Путь = скорость · время. Скорость = путь : время. Время = путь : скорость.',
     'Стоимость = цена · количество. Цена = стоимость : количество.',
@@ -786,7 +1010,17 @@ const SECTIONS={
     'При движении навстречу скорости складывают (скорость сближения).',
     'Ответ записывают полностью, с единицами измерения.',
     'Сначала краткая запись: что известно и что найти (знак «?»). Для цены и движения удобна таблица.',
-    'Задача с уравнением: «Пусть x — то, что надо найти». Остальное выражаем через x и составляем уравнение.']}
+    'Задача с уравнением: «Пусть x — то, что надо найти». Остальное выражаем через x и составляем уравнение.',
+    'Прямоугольник: P = (a + b) · 2, S = a · b. Квадрат: P = a · 4, S = a². Объём: V = a · b · c.']},
+  fr:{levels:FR_LEVELS,gen:genFraction,label:'Дроби',rules:[
+    'Одинаковые знаменатели: числители складывают (вычитают), знаменатель оставляют тем же.',
+    'Неправильная дробь → смешанное число: числитель делим на знаменатель. Неполное частное — целая часть, остаток — числитель.',
+    'Смешанное число → неправильная дробь: целая часть · знаменатель + числитель.',
+    'Сокращение: числитель и знаменатель делят на одно и то же число (лучше на наибольший общий делитель).',
+    'Часть от числа: число делят на знаменатель и умножают на числитель.',
+    'Число по его части: часть делят на числитель и умножают на знаменатель.',
+    'Десятичные дроби складывают и вычитают столбиком: запятая под запятой.',
+    'Умножение на 10, 100, 1000 — запятая вправо на столько знаков, сколько нулей; деление — влево.']}
 };
 </script>
 <script>
@@ -1017,8 +1251,10 @@ if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id);
 const QUICK_NEED=3, ROUND=5, FAST_MS=2500, LS='mathkletka_friends';
 let store={tab:'eq',lvl:{eq:0,ex:0,tk:0},done:{},stars:{},stepClean:{},score:0,streak:0,best:0,food:0,coins:0,vouchers:[],ps:{},profile:null};
+store.diff=0;
 try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s)store=Object.assign(store,s);}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(store));}catch(e){}};
+store.lvl=Object.assign({eq:0,ex:0,tk:0,fr:0},store.lvl); setDiff(store.diff||0);
 const HUNGER_MS=6*3600*1000;
 let PET=null;
 const PS=()=>{const t=store.profile.pet;if(!store.ps[t])store.ps[t]={own:{},wearing:{},smet:0,full:2,fedAt:Date.now(),fedTotal:0};return store.ps[t];};
@@ -1180,6 +1416,8 @@ function renderTabs(){
     return `<button class="topic" type="button" data-l="${i}" aria-pressed="${i===store.lvl[store.tab]}"><b>${esc(l.name)}</b><span>${esc(l.ex)}</span>
       <small>${st>=5?'<span class="medal">🏅 Медаль!</span> ':''}${d?'★ '+st+' · решено '+d:'&nbsp;'}</small><div class="bar"><i style="width:${w}%"></i></div></button>`;}).join('');
   $('rulesBody').innerHTML='<ul>'+sec.rules.map(r=>`<li>${r}</li>`).join('')+'</ul>';
+  document.querySelectorAll('#diff button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.d===(store.diff||0))));
+  $('diffnote').textContent=['числа до 100','трёхзначные числа','многозначные числа'][store.diff||0];
   $('streak').textContent=store.streak; $('best').textContent=store.best;
   document.body.dataset.sec=store.tab;
   renderBowl();
@@ -1197,7 +1435,7 @@ function head(){
 function problemHtml(){
   if(P.type==='tk') return `<div class="statement">${esc(P.statement)}<span class="q">${esc(P.q)}</span></div>`+
     (P.short?`<details class="short" id="shortbox" ${S.shortOpen?'open':''}><summary>Краткая запись <small>${tx('(сначала попробуй записать {сама|сам})')}</small></summary>${shortHtml(P.short)}</details>`:'');
-  return `<div class="problem">${esc(P.display)}${P.type==='ex'?' = ?':''}</div>`;
+  return `<div class="problem">${P.html||esc(P.display)}${(P.type==='ex'||P.type==='fr')&&!/[а-я]/i.test(P.display)?' = ?':''}</div>`;
 }
 function shortHtml(sh){
   let h='';
@@ -1209,22 +1447,22 @@ const notebookHtml=()=>`<div class="notebook">${S.lines.map(l=>`<div>${l}</div>`
 function submitBtn(){const c=cooling();return `<button class="btn" type="submit" ${c?'disabled':''}>${c?'Подумай…':'Проверить'}</button>`;}
 function stepHtml(st){
   return `<div class="step"><div class="prompt">${st.q}</div>
-   <form class="inrow" id="numform"><span>${st.pre}</span><input id="ans" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="впиши число" class="${S.fb&&S.fb.cls==='bad'?'bad':''}"><span>${st.post||''}</span>${submitBtn()}</form>${fbHtml()}<div class="note">✍️ Каждую строчку переписывай в тетрадь.</div></div>`;
+   <form class="inrow" id="numform"><span>${st.pre}</span><input id="ans" inputmode="decimal" autocomplete="off" aria-label="впиши число" class="${S.fb&&S.fb.cls==='bad'?'bad':''}"><span>${st.post||''}</span>${submitBtn()}</form>${fbHtml()}<div class="note">✍️ Каждую строчку переписывай в тетрадь.</div></div>`;
 }
 const quickHtml=()=>`<div class="step"><div class="prompt">Реши в тетради и введи ответ:</div>
-  <form class="inrow" id="quickform"><span>${P.ansPre}</span><input id="ans" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="ответ">${submitBtn()}</form>${fbHtml()}</div>`;
+  <form class="inrow" id="quickform"><span>${P.ansPre}</span><input id="ans" inputmode="decimal" autocomplete="off" aria-label="ответ">${submitBtn()}</form>${fbHtml()}</div>`;
 function solutionHtml(){
   const items=P.steps.filter(s=>s.explain).map(s=>`<li>${s.explain}</li>`).join('');
   const lines=[]; P.steps.forEach(s=>lines.push(...s.after));
   return `<div class="fb hint solution ${P.type}"><b>Разбор решения</b>${P.short?`<div><b>Краткая запись:</b>${shortHtml(P.short)}</div>`:''}<ol>${items}</ol>
-   <div class="lines">${P.type==='tk'?'':esc(P.display)+'<br>'}${lines.join('<br>')}</div>
+   <div class="lines">${P.type==='tk'?'':(P.html||esc(P.display))+'<br>'}${lines.join('<br>')}</div>
    <div><b>${esc(P.answerLine)}</b></div></div>`;
 }
 function doneHtml(){
   const last=round.res.length>=ROUND;
   return `<div class="done"><div class="notebook"><div class="ans">${esc(P.answerLine)}</div>${S.mode==='quick'&&P.checkLine?`<div class="chk">${esc(P.checkLine)}</div>`:''}</div>
    <div class="cheer">${S.clean?`★ +1 ${PET.food.toLowerCase()}`:'Решено!'}</div>
-   <button class="btn" type="button" id="next">${last?'Итоги раунда':'Следующее '+(P.type==='tk'?'задание':P.type==='ex'?'пример':'уравнение')}</button></div>`;
+   <button class="btn" type="button" id="next">${last?'Итоги раунда':(P.type==='tk'?'Следующее задание':P.type==='eq'?'Следующее уравнение':'Следующий пример')}</button></div>`;
 }
 function summaryHtml(){const ok=round.res.filter(Boolean).length;
   return `<div class="task-head"><span class="lbl">Итоги раунда</span>${dotsHtml()}</div>
@@ -1274,15 +1512,15 @@ function mistake(){
   else say(pick(KIND),'shake');
 }
 function onNum(v){ const st=P.steps[S.i];
-  if(v===st.value){ if(S.tries===0&&S.i<P.steps.length-1)say(pick(STEPOK)); return advance(st,{cls:'good',html:pick(STEPOK)}); }
+  if(same(v,st.value)){ if(S.tries===0&&S.i<P.steps.length-1)say(pick(STEPOK)); return advance(st,{cls:'good',html:pick(STEPOK)}); }
   S.tries++; mistake();
-  if(S.tries>=3) return advance(st,{cls:'hint',html:`Правильно: <b class="m">${st.value}</b>. ${st.explain}`});
-  const d=st.diag.find(x=>x.v===v);
+  if(S.tries>=3) return advance(st,{cls:'hint',html:`Правильно: <b class="m">${dec(st.value)}</b>. ${st.explain}`});
+  const d=st.diag.find(x=>same(x.v,v));
   let msg=d?d.msg:(Math.abs(v-st.value)===1||Math.abs(v-st.value)===10?'Совсем близко! Пересчитай ещё раз.':'Пока не так.');
   const h=d?(S.tries===1?'':st.h2):(S.tries===1?st.h1:st.h2); S.hintN=Math.max(S.hintN||0,S.tries);
   S.fb={cls:'bad',html:`${msg}${h?`<span class="rule">${h}</span>`:''}`}; render(); }
 function onQuick(v){
-  if(v===P.answer){ finish(); S.fb=null; render(); return; }
+  if(same(v,P.answer)){ finish(); S.fb=null; render(); return; }
   mistake(); S.fb={cls:'bad',html:P.quickWrong(v)}; render(); }
 
 $('card').addEventListener('click',e=>{
@@ -1303,10 +1541,11 @@ $('card').addEventListener('toggle',e=>{if(e.target.id==='shortbox')S.shortOpen=
 $('card').addEventListener('submit',e=>{
   e.preventDefault(); if(cooling())return;
   const raw=($('ans').value||'').trim().replace(/\s/g,'');
-  if(!/^\d+$/.test(raw)){ S.fb={cls:'hint',html:'Введи ответ цифрами, например 12.'}; render(); return; }
-  const v=parseInt(raw,10);
+  if(!/^\d+([.,]\d+)?$/.test(raw)){ S.fb={cls:'hint',html:'Введи ответ цифрами, например 12 или 3,5.'}; render(); return; }
+  const v=parseFloat(raw.replace(',','.'));
   if(e.target.id==='quickform') onQuick(v); else onNum(v);
 });
+$('diff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;store.diff=+b.dataset.d;setDiff(store.diff);save();round={res:[]};newProblem();});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;store.tab=b.dataset.tab;save();newProblem();});
 $('topics').addEventListener('click',e=>{const b=e.target.closest('.topic');if(!b)return;store.lvl[store.tab]=+b.dataset.l;save();newProblem();
   const c=document.querySelector('.card');if(c.getBoundingClientRect().top>innerHeight*.6)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});

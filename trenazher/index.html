@@ -1364,7 +1364,7 @@ const RU_O=[
 накл_ниться:о:-клон- без ударения → о
 приск_кать:а:-скак- перед к → а
 поск_чить:о:-скоч- перед ч → о
-расп_ложить:о:-лож- перед ж → о
+распол_жить:о:-лож- перед ж → о
 отл_гать:а:-лаг- перед г → а
 выг_рать:о:-гор- без ударения → о
 подр_стать:а:-раст- перед ст → а
@@ -1391,7 +1391,7 @@ const RU_O=[
 ум_реть:е:нет -а- после корня → е
 отп_рать:и:отпир-а-ть → и
 отп_реть:е:нет -а- после корня → е`)},
- {id:'osh',name:'О и Ё после шипящих в корне',ex:'ж_лтый, ш_рох',rule:'После шипящих в корне под ударением пишется ё, если можно подобрать слово с е (жёлтый — желтеть). Если такого слова нет — пишется о (это слова-исключения: шорох, крыжовник, капюшон, шоколад, шофёр, обжора, трущоба, чащоба, шорты, изжога).',
+ {id:'osh',name:'О и Ё после шипящих в корне',ex:'ж_лтый, ш_рох',rule:'После шипящих в корне под ударением пишется ё, если можно подобрать слово с е (жёлтый — желтеть). Если такого слова нет — пишется о (запомни слова: шорох, крыжовник, капюшон, обжора, трущоба, чащоба, шорты, изжога).',
   items:lines(`ч_рный:ё:чернеть
 ж_лтый:ё:желтеть
 ш_лк:ё:шелка
@@ -1406,14 +1406,12 @@ const RU_O=[
 ш_рох:о:исключение — запомни
 крыж_вник:о:исключение — запомни
 капюш_н:о:исключение — запомни
-ш_колад:о:исключение — запомни
-ш_фёр:о:исключение — запомни
 обж_ра:о:исключение — запомни
 трущ_ба:о:исключение — запомни
 чащ_ба:о:исключение — запомни
 ш_рты:о:исключение — запомни
 изж_га:о:исключение — запомни
-ч_лка:ё:чело`)},
+щ_лка:ё:щель`)},
  {id:'ci',name:'Ы и И после Ц',ex:'ц_рк, огурц_, ц_плёнок',rule:'После ц в корне пишется и (цирк, цифра), кроме слов-исключений: цыган, на цыпочках, цыплёнок, цыц. В окончаниях и суффиксе -ын пишется ы (огурцы, сестрицын).',
   items:lines(`ц_рк:и:в корне — и
 ц_фра:и:в корне — и
@@ -1693,7 +1691,7 @@ const RU_P=[
 Пошёл дождь| и дети побежали домой.@,s
 Я позвонил другу| но он не ответил.@,s
 Мама готовит обед| а папа читает газету.@,s
-Ветер стих| и стало тихо.@,s
+Ветер стих| и листья перестали шуметь.@,s
 Кошка спала| и мурлыкала.@-i
 Наступила весна| растаял снег.@,s
 Брат пришёл домой| и сел за уроки.@-i
@@ -1741,10 +1739,10 @@ const RU_M=[
 [Весёлые:a] дети [играли:v] [и:c] [пели:v].
 [Он:p] [положил:v] тетрадь [на:r] [стол:n].
 [Холодный:a] ветер [гнал:v] [тучи:n].
-[Я:p] [люблю:v] зиму, [но:c] [лето:n] короче.
+[Я:p] [люблю:v] [зиму:n] [и:c] [лето:n].
 Птицы [летят:v] [на:r] [юг:n].
 [Высокие:a] [сосны:n] [шумели:v] [под:r] ветром.
-Кошка [спит:v] [а:c] [котята:n] [играют:v].
+Кошка [спит:v], [а:c] [котята:n] [играют:v].
 [Она:p] [нарисовала:v] [красивый:a] [дом:n].`)},
  {name:'Члены предложения',ex:'подлежащее, сказуемое…',map:MEM,items:lines(`[Рыжая:d] [лиса:s] [бежит:p] [по лесу:t].
 [Мальчик:s] [читает:p] [книгу:o].
@@ -1809,7 +1807,7 @@ const RU_M=[
 сторожка:сторож:стор,рожка,торож:сторож, сторожить
 подоконник:окон:подокон,конник,ник:окно, оконный
 грибник:гриб:грибн,бник,ник:гриб, грибной
-белизна:бел:белиз,изна,ли:белый, белеть, белизна
+белизна:бел:белиз,изна,ли:белый, белеть, беленький
 переписать:пис:перепис,писать,ать:писать, письмо, писатель
 морской:мор:морск,ской,ор:море, моряк, приморье
 домик:дом:доми,мик,ик:дом, домашний, домовой`)},
@@ -2090,13 +2088,13 @@ one mouse — many ___|mice|mouses,mices|одна мышь — много мыш
 one baby — two ___|babies|babys,babyes|один малыш — два малыша
 one tooth — all my ___|teeth|tooths,teeths|один зуб — все мои зубы
 one sheep — ten ___|sheep|sheeps,sheepes|одна овца — десять овец
-one bus — two ___|buses|buss,busses|один автобус — два автобуса
+one bus — two ___|buses|buss,bus|один автобус — два автобуса
 one man — five ___|men|mans,mens|один мужчина — пять мужчин
 one dress — two ___|dresses|dresss,dress|одно платье — два платья
 one foot — two ___|feet|foots,feets|одна ступня — две ступни`)},
  {name:'Possessive \'s',ex:'Ann\'s bag, my parents\' car',rule:'Чей? — к имени добавляем \'s: Ann\'s bag (сумка Анны). Если слово во множественном числе уже на -s, добавляем только апостроф: my parents\' car.',items:lines(`This is ___ bag.|Ann's|Anns,Ann|Это сумка Анны.
 That is my ___ room.|sister's|sisters,sister|Это комната моей сестры.
-The ___ toys are in the box.|cat's|cats,cat|Игрушки кошки в коробке.
+This is ___ room.|Kate's|Kates,Kate|Это комната Кейт.
 My ___ car is red.|parents'|parent,parents|Машина моих родителей красная.
 ___ dog is very big.|Tom's|Toms,Tom|Собака Тома очень большая.
 This is my ___ house.|grandmother's|grandmothers,grandmother|Это дом моей бабушки.`)},
@@ -2143,9 +2141,9 @@ My grandma ___ a teacher.|was|were,are|Моя бабушка была учите
 Last summer we ___ to the sea.|went|go,goed|Прошлым летом мы ездили на море.
 She ___ a nice dress yesterday.|bought|buyed,buys|Вчера она купила красивое платье.
 I ___ a whale last year!|saw|see,seed|В прошлом году я видел кита!
-They ___ a big cake at the party.|had|have,haved|На празднике у них был большой торт.
+They ___ a big cake at the party last week.|had|have,haved|На празднике на прошлой неделе у них был большой торт.
 He ___ TV last night.|watched|watch,watches|Вчера вечером он смотрел телевизор.
-We ___ pizza for lunch.|ate|eated,eat|На обед мы ели пиццу.`)},
+Yesterday we ___ pizza for lunch.|ate|eated,eat|Вчера на обед мы ели пиццу.`)},
  {name:'Mix',ex:'все темы',mix:true}
 ];
 function enGStep(t,it){
@@ -2171,16 +2169,16 @@ This is my new bike.|Это мой новый велосипед.
 The book is on the desk.|Книга на парте.
 He has got blue eyes.|У него голубые глаза.
 It is cold today.|Сегодня холодно.;Today it is cold.
-My favourite subject is maths.|Мой любимый предмет — математика.
+My favourite subject is maths.|Мой любимый предмет — математика.|Maths is my favourite subject.
 I like apples.|Я люблю яблоки.`)},
- {name:'Daily life',ex:'He usually gets up at seven.',rule:'Слова always, usually, often, never ставят перед смысловым глаголом: I usually get up… Время и место — в конце предложения.',items:lines(`I usually get up at seven.|Я обычно встаю в семь.
+ {name:'Daily life',ex:'He usually gets up at seven.',rule:'Слова always, usually, often, never ставят перед смысловым глаголом: I usually get up… Время и место — в конце предложения.',items:lines(`I usually get up at seven.|Я обычно встаю в семь.|At seven I usually get up.
 She always goes to school by bus.|Она всегда ездит в школу на автобусе.
-We often play football after school.|Мы часто играем в футбол после школы.
+We often play football after school.|Мы часто играем в футбол после школы.|After school we often play football.
 My dad never drinks coffee.|Мой папа никогда не пьёт кофе.
-They have lunch at two o'clock.|Они обедают в два часа.
-He does his homework in the evening.|Он делает уроки вечером.
+They have lunch at two o'clock.|Они обедают в два часа.|At two o'clock they have lunch.
+He does his homework in the evening.|Он делает уроки вечером.|In the evening he does his homework.
 My mum works in a hospital.|Моя мама работает в больнице.
-I go to bed at ten o'clock.|Я ложусь спать в десять часов.`)},
+I go to bed at ten o'clock.|Я ложусь спать в десять часов.|At ten o'clock I go to bed.`)},
  {name:'Questions',ex:'Do you like pizza?',rule:'В вопросе вспомогательный глагол (do, does, is, are, have, can) стоит перед подлежащим: Do you like…? Is she…? Вопросительное слово (where, what, when) — в самом начале.',items:lines(`Do you like pizza?|Ты любишь пиццу?
 Where do you live?|Где ты живёшь?
 Is she your sister?|Она твоя сестра?
@@ -2190,8 +2188,8 @@ Can you swim?|Ты умеешь плавать?
 What is your favourite colour?|Какой твой любимый цвет?
 Does he play the guitar?|Он играет на гитаре?
 Where are my keys?|Где мои ключи?`)},
- {name:'Now and yesterday',ex:'She is reading now.',rule:'Сейчас: am/is/are + глагол с -ing. В прошлом: глагол во 2-й форме (played, went, saw).',items:lines(`She is reading a book now.|Она сейчас читает книгу.
-The children are playing in the garden.|Дети играют в саду.
+ {name:'Now and yesterday',ex:'She is reading now.',rule:'Сейчас: am/is/are + глагол с -ing. В прошлом: глагол во 2-й форме (played, went, saw).',items:lines(`She is reading a book now.|Она сейчас читает книгу.|Now she is reading a book.
+The children are playing in the garden.|Дети играют в саду.|In the garden the children are playing.
 Look, it is snowing!|Смотри, идёт снег!
 I am wearing a red jacket.|На мне красная куртка.
 We went to the zoo yesterday.|Вчера мы ходили в зоопарк.;Yesterday we went to the zoo.

@@ -2036,7 +2036,7 @@ function genEnW(li,src){
   const kinds=shuffle(['en2ru','ru2en','en2ru','ru2en']); for(let i=0;i<nSpell;i++)kinds[3-i]='spell';
   const steps=items.map(([en,ru],k)=>{
     const dis=pickN(others.filter(o=>o[0]!==en&&o[1]!==ru),2);
-    const done=`<b>${esc(en)}</b> — ${esc(ru)}`;
+    const done=`<b>${esc(en)}</b> ${SAYB(en)} — ${esc(ru)}`;
     const ex=`<b>${esc(en)}</b> — ${esc(ru)}.`;
     if(kinds[k]==='spell') return {kind:'text',q:`Напиши по-английски: «${esc(ru)}»`,line:`<span class="tr">${esc(ru)}</span>`,value:en,alts:[],answerText:en,say:en,
       h1:`Первая буква — <b>${esc(en[0])}</b>, всего букв: ${en.replace(/[^a-z]/gi,'').length}.`,h2:`Начало слова: <b>${esc(en.slice(0,Math.ceil(en.length/2)))}…</b>`,explain:ex,after:[done]};
@@ -2463,6 +2463,7 @@ function solutionHtml(){
 function doneHtml(){
   const last=round.res.length>=ROUND;
   return `<div class="done"><div class="notebook"><div class="ans">${esc(P.answerLine)}</div>${S.mode==='quick'&&P.checkLine?`<div class="chk">${esc(P.checkLine)}</div>`:''}</div>
+   ${P.type==='en'?`<div><button class="btn ghost" type="button" data-say="${esc(P.steps.map(s=>s.say).filter(Boolean).map(x=>/[.?!]$/.test(x)?x:x+'.').join(' '))}">🔊 Послушать всё</button></div>`:''}
    <div class="cheer">${S.clean?`★ +1 ${PET.food.toLowerCase()}`:'Решено!'}</div>
    <button class="btn" type="button" id="next">${last?'Итоги раунда':(P.type==='tk'||LANG()?'Следующее задание':P.type==='eq'?'Следующее уравнение':'Следующий пример')}</button></div>`;
 }
